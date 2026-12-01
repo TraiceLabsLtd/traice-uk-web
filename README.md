@@ -11,6 +11,7 @@ Static, dependency-free holding page for traice.co.uk. The live product site is 
 | `site/style.css` | All styling. |
 | `site/main.js` | The three-stage "follow the trace" interaction and the motion control. |
 | `site/assets/` | Wordmark, favicon, touch icon and the 1200x630 social sharing image. |
+| `site/email/` | Logo images used by staff email signatures. Sent emails load them from this address, so do not move or rename these files. |
 | `site/robots.txt` | Allows indexing. |
 | `netlify.toml` | Tells Netlify to publish `site/` and sets a few security headers. |
 
