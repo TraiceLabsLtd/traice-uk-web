@@ -61,7 +61,6 @@ a:focus-visible {
 .launch-label,
 .domain,
 .eyebrow,
-.scene-top,
 .scene-bottom,
 .identity-caption,
 .legal {
@@ -154,23 +153,30 @@ h1 em {
   flex-wrap: wrap;
 }
 
+.primary,
+.secondary {
+  border-radius: 4px;
+  padding: 17px 21px;
+  display: inline-flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 1rem;
+  text-decoration: none;
+  transition: background .2s, color .2s, border-color .2s, transform .2s;
+}
 .primary {
   border: 1px solid var(--coral);
   background: var(--coral);
   color: var(--bg);
-  border-radius: 4px;
-  padding: 17px 21px;
   min-width: 195px;
-  display: flex;
-  gap: 24px;
   justify-content: space-between;
-  align-items: center;
-  cursor: pointer;
-  font-size: 1rem;
-  transition: background .2s, transform .2s;
 }
 .primary:hover { background: #ff8095; transform: translateY(-2px); }
-.primary[aria-disabled="true"] { cursor: wait; transform: none; }
+.secondary {
+  border: 1px solid #775568;
+  color: var(--ink);
+}
+.secondary:hover { border-color: var(--coral); color: var(--coral); transform: translateY(-2px); }
 
 .button-dot {
   width: 7px;
@@ -180,25 +186,9 @@ h1 em {
   flex-shrink: 0;
 }
 
-.hint {
-  font-size: .8125rem;
-  line-height: 1.5;
-  color: var(--muted);
-  max-width: 155px;
-}
-
 /* ---------- Signal illustration ---------- */
 
 .signal-scene { position: relative; min-width: 0; }
-
-.scene-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 20px;
-  color: var(--muted);
-  padding: 0 12px;
-}
-.scene-mode { opacity: .65; }
 
 #signal-map {
   display: block;
@@ -220,22 +210,15 @@ h1 em {
   fill: #a28ba0;
 }
 
-.halo { transform-origin: center; animation: pulse 3.2s ease-out infinite; }
+.halo { transform-box: fill-box; transform-origin: center; animation: pulse 3.2s ease-out infinite; }
 
 @keyframes pulse {
   0% { transform: scale(.6); opacity: .2; }
   80%, 100% { transform: scale(1.5); opacity: 0; }
 }
 
-.clue {
-  position: absolute;
-  left: 9%;
-  top: 18%;
-  max-width: 270px;
-  pointer-events: none;
-  background: linear-gradient(90deg, var(--bg) 68%, transparent);
-  padding: 10px 36px 10px 0;
-}
+/* Caption above the map */
+.clue { padding: 0 12px 6px; }
 .clue > span {
   font-size: .75rem;
   letter-spacing: .13em;
@@ -245,27 +228,18 @@ h1 em {
   font-family: Georgia, 'Times New Roman', serif;
   font-size: 1.3rem;
   line-height: 1.45;
-  margin: 12px 0 0;
+  margin: 10px 0 0;
 }
 
 .scene-bottom {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-end;
   color: #a995a7;
   padding: 0 12px;
   gap: 20px;
   letter-spacing: .1em;
 }
-
-.progress-track { display: flex; gap: 5px; }
-.progress-track i {
-  height: 3px;
-  width: 25px;
-  background: #594353;
-  transition: background .3s;
-}
-.progress-track i.done { background: var(--coral); }
 
 /* ---------- Identity ---------- */
 
@@ -362,24 +336,12 @@ footer button:hover { color: var(--ink); }
 }
 
 /* ---------- With and without JavaScript ----------
-   Without JS the page shows its finished state: route drawn, closing
-   copy visible, and no controls that would do nothing. */
+   Without JS the route is simply shown fully drawn. */
 
 .js .route-lines path { stroke-dasharray: 1000; stroke-dashoffset: 1000; }
-.js #destination-label { opacity: .45; }
-.js .reveal-copy {
-  max-height: 0;
-  overflow: hidden;
-  opacity: 0;
-  padding-top: 0;
-  transition: max-height .8s, opacity .7s, padding .7s;
-}
-.js .reveal-copy.visible { max-height: 220px; opacity: 1; padding-top: 26px; }
-.js .clue p { transition: opacity .2s; }
+.js #destination-label { opacity: .45; transition: opacity .6s; }
 
-html:not(.js) .actions,
-html:not(.js) #motion,
-html:not(.js) .progress-track { display: none; }
+html:not(.js) #motion { display: none; }
 html:not(.js) #waypoints circle { fill: var(--coral); }
 
 .motion-paused * { animation-play-state: paused !important; }
@@ -394,9 +356,6 @@ html:not(.js) #waypoints circle { fill: var(--coral); }
 @media (max-width: 1000px) {
   .hero { gap: 12px; padding: 58px 0 45px; min-height: 590px; }
   h1 { font-size: clamp(3.3rem, 6.5vw, 5rem); }
-  .hint { max-width: none; }
-  .scene-mode { display: none; }
-  .clue { left: 8%; top: 17%; max-width: 230px; }
   .clue p { font-size: 1.1rem; }
   /* The map is drawn in a 600-unit box, so its labels need to grow as it shrinks */
   .map-labels { font-size: 16px; }
@@ -415,9 +374,8 @@ html:not(.js) #waypoints circle { fill: var(--coral); }
   .intro { font-size: 1.0625rem; }
   .support { font-size: .9375rem; }
   .actions { margin-top: 27px; gap: 16px; }
-  .hint { font-size: .75rem; max-width: 130px; }
-  .primary { padding: 15px 18px; min-width: 180px; }
-  .clue { top: 15%; left: 8%; max-width: 245px; }
+  .primary, .secondary { padding: 15px 18px; }
+  .primary { min-width: 180px; }
   .clue p { font-size: 1.2rem; }
   .scene-bottom > span:last-child { max-width: 190px; text-align: right; line-height: 1.5; }
   .identity { padding-top: 22px; }
@@ -425,7 +383,6 @@ html:not(.js) #waypoints circle { fill: var(--coral); }
   .identity-caption span:last-child { text-align: right; max-width: 150px; }
   #animated-logo { padding-bottom: 8px; }
   .reveal-copy { flex-direction: column; gap: 16px; }
-  .js .reveal-copy.visible { max-height: 280px; }
   .reveal-copy p:first-child { font-size: 1.25rem; }
   footer { gap: 6px 20px; padding: 20px 0; }
   footer nav { flex-basis: 100%; order: -1; gap: 4px 22px; }

@@ -9,7 +9,7 @@ Static, dependency-free holding page for traice.co.uk. The live product site is 
 | `site/index.html` | The page. The approved connected-wordmark animation is embedded as inline SVG. |
 | `site/privacy.html`, `site/terms.html` | Draft UK privacy policy and website terms of use for Traice Labs Ltd. Not yet legally reviewed. |
 | `site/style.css` | All styling. |
-| `site/main.js` | The three-stage "follow the trace" interaction and the motion control. |
+| `site/main.js` | Draws the map route once when it scrolls into view, and runs the motion control. |
 | `site/assets/` | Wordmark, favicon, touch icon and the 1200x630 social sharing image. |
 | `site/email/` | Logo images used by staff email signatures. Sent emails load them from this address, so do not move or rename these files. |
 | `site/robots.txt` | Allows indexing. |
@@ -26,7 +26,7 @@ The canonical URL, `og:url` and `og:image` in the HTML are absolute and point at
 - No analytics, cookies, visitor storage, forms or third-party requests.
 - Contact opens an email to info@traice.eu. The footer links to the privacy policy and terms of use.
 - Honours `prefers-reduced-motion` and has a manual pause/play control for motion.
-- Without JavaScript the page shows its finished state: the route is drawn and the closing copy is visible.
+- Without JavaScript the route is shown fully drawn.
 
 ## Before launch
 
