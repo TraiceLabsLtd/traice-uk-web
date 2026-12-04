@@ -1,0 +1,9 @@
+// Cloudflare serves the contents of site/ as static files. There is no build step
+// and no Worker script.
+{
+  "name": "traice-uk-web",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site"
+  }
+}

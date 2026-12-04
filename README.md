@@ -13,12 +13,13 @@ Static, dependency-free holding page for traice.co.uk. The live product site is 
 | `site/assets/` | Wordmark, favicon, touch icon and the 1200x630 social sharing image. |
 | `site/email/` | Logo images used by staff email signatures. Sent emails load them from this address, so do not move or rename these files. |
 | `site/robots.txt` | Allows indexing. |
-| `site/_headers` | Security headers, read by both Cloudflare Pages and Netlify. |
-| `netlify.toml` | Tells Netlify to publish `site/`. Can be deleted once the site is only on Cloudflare Pages. |
+| `site/_headers` | Security headers, read by both Cloudflare and Netlify. |
+| `wrangler.jsonc` | Tells Cloudflare to serve `site/` as static files. The `name` must match the Cloudflare project name. |
+| `netlify.toml` | Tells Netlify to publish `site/`. Can be deleted once the site is only on Cloudflare. |
 
 ## Deploying
 
-The site is hosted on Cloudflare Pages, linked to this repository. Every push to `main` publishes the contents of `site/`. There is no build step: the build command is empty and the build output directory is `site`.
+The site is hosted on Cloudflare (Workers static assets), linked to this repository. Every push to `main` publishes the contents of `site/`. There is no build step: the build command is empty and the deploy command is `npx wrangler deploy`.
 
 The canonical URL, `og:url` and `og:image` in the HTML are absolute and point at `https://traice.co.uk/`. Change them if the site is served from another hostname.
 
