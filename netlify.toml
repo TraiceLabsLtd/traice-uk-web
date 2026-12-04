@@ -1,11 +1,4 @@
 # Netlify serves the contents of site/ as-is. There is no build step.
+# Response headers live in site/_headers, which Netlify and Cloudflare Pages both read.
 [build]
   publish = "site"
-
-[[headers]]
-  for = "/*"
-  [headers.values]
-    X-Content-Type-Options = "nosniff"
-    X-Frame-Options = "DENY"
-    Referrer-Policy = "strict-origin-when-cross-origin"
-    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
