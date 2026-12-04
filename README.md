@@ -13,9 +13,8 @@ Static, dependency-free holding page for traice.co.uk. The live product site is 
 | `site/assets/` | Wordmark, favicon, touch icon and the 1200x630 social sharing image. |
 | `site/email/` | Logo images used by staff email signatures. Sent emails load them from this address, so do not move or rename these files. |
 | `site/robots.txt` | Allows indexing. |
-| `site/_headers` | Security headers, read by both Cloudflare and Netlify. |
+| `site/_headers` | Security headers. |
 | `wrangler.jsonc` | Tells Cloudflare to serve `site/` as static files. The `name` must match the Cloudflare project name. |
-| `netlify.toml` | Tells Netlify to publish `site/`. Can be deleted once the site is only on Cloudflare. |
 
 ## Deploying
 

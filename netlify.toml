@@ -1,4 +1,0 @@
-# Netlify serves the contents of site/ as-is. There is no build step.
-# Response headers live in site/_headers, which Netlify and Cloudflare Pages both read.
-[build]
-  publish = "site"
